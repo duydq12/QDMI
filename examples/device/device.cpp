@@ -23,6 +23,7 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 
 #include "cxx_qdmi/device.h"
+#include "utils/http_client.hpp"
 
 #include <algorithm>
 #include <array>
@@ -31,6 +32,7 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 #include <cstdint>
 #include <cstring>
 #include <functional>
+#include <iostream>
 #include <iterator>
 #include <limits>
 #include <map>
@@ -889,3 +891,18 @@ int CXX_QDMI_device_session_query_operation_property(
   }
   return QDMI_ERROR_NOTSUPPORTED;
 } /// [DOXYGEN FUNCTION END]
+
+int QDMI_device_send_command(const char *command, const char *payload) {
+  std::string cmd(command);
+  if (cmd == "HTTP_POST") {
+    std::string response = utils::SendHttpPost("httpbin.org", "/post", payload,
+                                               "application/json");
+    std::cout << "Response: " << response << std::endl;
+    if (0 == response.rfind("Error:", 0)) {
+      return QDMI_ERROR_FATAL;
+    }
+    return QDMI_SUCCESS;
+  }
+
+  return QDMI_ERROR_NOTSUPPORTED;
+}

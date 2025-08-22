@@ -22,10 +22,11 @@ enable_language(CXX)
 # NOTE: If you change the target name, the name of the shared library will also
 # change. Hence, in the test you have to adopt the name of the shared library
 # accordingly.
-add_library(cxx_device SHARED device.cpp)
+add_library(cxx_device SHARED device.cpp utils/http_client.cpp)
 target_link_libraries(cxx_device PRIVATE qdmi::qdmi qdmi::project_warnings)
 generate_prefixed_qdmi_headers("CXX")
 target_include_directories(cxx_device
-                           PUBLIC ${CMAKE_CURRENT_BINARY_DIR}/include)
+                           PUBLIC ${CMAKE_CURRENT_BINARY_DIR}/include
+                           ${CMAKE_SOURCE_DIR}/third_party/httplib)
 target_compile_features(cxx_device PRIVATE cxx_std_17)
 add_library(qdmi::cxx_device ALIAS cxx_device)

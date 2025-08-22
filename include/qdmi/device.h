@@ -595,6 +595,17 @@ void QDMI_device_job_free(QDMI_Device_Job job);
 
 /** @} */ // end of device_interface
 
+/**
+ * @brief Executes a custom, non-standard command on the device.
+ * @details This function provides an extensible way to invoke device-specific
+ * actions not part of the standard QDMI spec, like network requests.
+ * @param command A string identifying the command to execute (e.g.,
+ * "HTTP_POST").
+ * @param payload The data required for the command.
+ * @return QDMI_SUCCESS on success, or a relevant error code.
+ */
+int QDMI_device_send_command(const char *command, const char *payload);
+
 // NOLINTEND(performance-enum-size,modernize-use-using,modernize-redundant-void-arg)
 
 #ifdef __cplusplus
